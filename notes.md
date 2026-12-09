@@ -32,13 +32,22 @@ Ce fichier regroupe ce que je retiens et pratique au fil de mes labs sur TryHack
 
 ## 3. Introductory Networking *(en cours)*
 
-**Notions à travailler :**
-* Fonctionnement des échanges réseau (modèle OSI, TCP/IP).
-* Adresses IP, MAC, résolution DNS et ports courants.
+### What is Networking? (terminé)
 
-**Commandes de base :**
+**Ce que j'ai pratiqué et retenu :**
+* Un réseau relie des appareils pour qu'ils communiquent, chacun étant identifié par une adresse **IP** (modifiable, découpée en 4 octets de `0` à `255` en IPv4) et une adresse **MAC** (identifiant matériel en hexadécimal sur l'interface réseau).
+* **IP privée vs IP publique :** l'IP privée sert dans le réseau local (ex. `192.168.1.1`), tandis que l'IP publique identifie la connexion vers l'extérieur / Internet (ex. `8.8.8.8`).
+* **MAC spoofing :** dans le labo de simulation Wi-Fi d'hôtel, remplacer l'adresse MAC de Bob par celle d'Alice a permis aux paquets de traverser le routeur — utile pour comprendre pourquoi un filtrage basé uniquement sur la MAC est fragile.
+* **Ping et ICMP :** le protocole **ICMP** permet de tester la connectivité et le temps de réponse entre deux machines via des requêtes/réponses *echo*.
 
-| Commande | À quoi ça sert | Exemple |
+**Notions et commandes pratiquées :**
+
+| Élément / Commande | À quoi ça sert | Exemple testé |
 | :--- | :--- | :--- |
-| `ping` | Vérifier si une machine répond sur le réseau | `ping <ip>` |
-| `nslookup` | Trouver l'adresse IP derrière un nom de domaine | `nslookup <domaine>` |
+| Adresse IPv4 | Identifier un hôte sur un réseau (4 octets) | `192.168.1.1` / `8.8.8.8` |
+| Adresse MAC | Identifier une carte réseau (6 paires hexadécimales) | `00:12:32:2F:33:39` |
+| `ping` (ICMP) | Tester si une machine répond et mesurer la latence | `ping -c 4 8.8.8.8` |
+
+### Prochaines notions à travailler *(Intro to LAN & suite)*
+* Fonctionnement détaillé d'un réseau local (LAN), routeurs, commutateurs (*switches*) et résolution **DNS** (`nslookup <domaine>`).
+* Modèle OSI, TCP/IP et ports courants.
