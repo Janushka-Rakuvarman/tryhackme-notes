@@ -1,104 +1,105 @@
 # Notes d'apprentissage — TryHackMe
 
-Ce fichier regroupe ce que je retiens et pratique au fil de mes labs sur TryHackMe.
+Ce fichier regroupe ce que je retiens et pratique au fil de mes labs sur TryHackMe pour mon portfolio cybersécurité.
 
 ---
 
 ## 1. Careers in Cyber
 
-**Ce que j'en retiens :**
-* La cybersécurité ne se limite pas au "hacking" : il y a des rôles très différents côté défense (analyste SOC, réponse à incident), côté attaque (pentester) et côté ingénierie/sécurité.
-* Les deux approches se complètent : comprendre comment une attaque fonctionne aide directement à mieux protéger et surveiller un système.
+* **Diversité des métiers** : la cybersécurité ne se limite pas au *hacking* : il existe des rôles côté défense (analyste SOC, réponse à incident), côté attaque (pentester, *red team*) et côté ingénierie/sécurité.
+* **Complémentarité attaque / défense** : comprendre comment une attaque fonctionne aide directement à mieux surveiller, durcir et protéger un système.
 
 ---
 
 ## 2. Linux Fundamentals (Part 1)
 
-**Ce que j'ai pratiqué :**
-* Prise en main du terminal Ubuntu et déplacement dans l'arborescence de fichiers.
-* Lecture de fichiers texte et recherche rapide d'informations précises dans un fichier de logs (`access.log`).
+* **Navigation et fichiers** : prise en main du terminal Ubuntu et déplacement dans l'arborescence.
+* **Analyse de logs** : lecture de fichiers texte et recherche rapide d'informations précises (ex. `access.log`).
 
-**Commandes retenues :**
-
-| Commande | À quoi ça sert | Exemple testé |
+| Commande | Utilité | Exemple testé |
 | :--- | :--- | :--- |
 | `ls` | Voir le contenu d'un ou plusieurs dossiers | `ls folder1 folder2 folder3 folder4` |
 | `cd` | Changer de dossier | `cd /home/tryhackme` |
-| `pwd` | Savoir dans quel dossier je me trouve | `pwd` |
+| `pwd` | Afficher le chemin du dossier courant | `pwd` |
 | `cat` | Afficher le contenu d'un fichier | `cat folder1/passwords.txt` |
-| `grep` | Chercher un mot précis dans un fichier | `grep "THM" access.log` |
+| `grep` | Chercher un motif ou mot précis dans un fichier | `grep "THM" access.log` |
 
 ---
 
-## 3. Introductory Networking *(en cours)*
-
-### What is Networking? (terminé)
-
-**Ce que j'ai pratiqué et retenu :**
-* Un réseau relie des appareils pour qu'ils communiquent, chacun étant identifié par une adresse **IP** (modifiable, découpée en 4 octets de `0` à `255` en IPv4) et une adresse **MAC** (identifiant matériel en hexadécimal sur l'interface réseau).
-* **IP privée vs IP publique :** l'IP privée sert dans le réseau local (ex. `192.168.1.1`), tandis que l'IP publique identifie la connexion vers l'extérieur / Internet (ex. `8.8.8.8`).
-* **MAC spoofing :** dans le labo de simulation Wi-Fi d'hôtel, remplacer l'adresse MAC de Bob par celle d'Alice a permis aux paquets de traverser le routeur — utile pour comprendre pourquoi un filtrage basé uniquement sur la MAC est fragile.
-* **Ping et ICMP :** le protocole **ICMP** permet de tester la connectivité et le temps de réponse entre deux machines via des requêtes/réponses *echo*.
-
-**Notions et commandes pratiquées :**
-
-| Élément / Commande | À quoi ça sert | Exemple testé |
-| :--- | :--- | :--- |
-| Adresse IPv4 | Identifier un hôte sur un réseau (4 octets) | `192.168.1.1` / `8.8.8.8` |
-| Adresse MAC | Identifier une carte réseau (6 paires hexadécimales) | `00:12:32:2F:33:39` |
-| `ping` (ICMP) | Tester si une machine répond et mesurer la latence | `ping -c 4 8.8.8.8` |
-
-### Prochaines notions à travailler *(Intro to LAN & suite)*
-* Fonctionnement détaillé d'un réseau local (LAN), routeurs, commutateurs (*switches*) et résolution **DNS** (`nslookup <domaine>`).
-* Modèle OSI, TCP/IP et ports courants.
-
-# TryHackMe — Notes Réseau
-
-## 1. Intro to LAN
+## 3. Intro to LAN
 
 ### Topologies réseau (LAN)
-* **Définition** : disposition / architecture physique ou logique d'un réseau local (ex. topologie en étoile / *Star Topology* autour d'un *switch* ou *hub*)[cite: 1].
-* **Point unique de défaillance** : dans une topologie en étoile centrée sur un *switch*, tout le trafic passe par cet équipement central ; s'il tombe en panne, la communication locale s'interrompt[cite: 2, 3].
+* **Définition** : disposition physique ou logique d'un réseau local (ex. topologie en étoile / *Star Topology* autour d'un *switch* ou *hub*).
+* **Point unique de défaillance (*SPOF*)** : dans une étoile centrée sur un *switch*, tout le trafic local transite par cet équipement ; une panne du *switch* interrompt la communication locale.
 
-### Subnetting & adressage IPv4
-* **Subnetting** : découpage d'un réseau en sous-réseaux plus petits pour améliorer l'efficacité, la sécurité (isolation des départements ou d'un réseau invité/public) et le contrôle[cite: 4, 8].
-* **Masque de sous-réseau (*Subnet Mask*)** : suite de **32 bits** répartis en **4 octets**, chaque octet allant de **0 à 255**[cite: 6].
-* **Rôles des adresses** :
-  * **Network Address** : identifie le début du réseau (ex. `192.168.1.0`)[cite: 7].
-  * **Host Address** : identifie un équipement précis sur le sous-réseau (ex. `192.168.1.100`)[cite: 7].
-  * **Default Gateway** : adresse de la passerelle (souvent un routeur, ex. `.1` ou `.254`) vers laquelle part le trafic destiné à d'autres réseaux[cite: 5, 7].
+### Subnetting et adressage IPv4
+* **Subnetting** : découpage d'un réseau en sous-réseaux plus petits pour améliorer l'efficacité, le contrôle et l'isolation (ex. séparer des départements ou un réseau invité).
+* **Masque de sous-réseau (*Subnet Mask*)** : suite de **32 bits** répartis en **4 octets** (chaque octet de `0` à `255`).
+* **Adresses clés** :
+  * **Network Address** : identifie le début du sous-réseau (ex. `192.168.1.0`).
+  * **Host Address** : identifie un équipement précis sur le réseau (ex. `192.168.1.100`).
+  * **Default Gateway** : passerelle (souvent un routeur, ex. `.1` ou `.254`) vers laquelle part le trafic destiné à d'autres réseaux.
+* **IP privée vs IP publique** : l'IP privée identifie une machine dans un réseau local (ex. `192.168.1.1`), tandis que l'IP publique identifie la connexion vers l'extérieur / Internet (ex. `8.8.8.8`).
 
 ### ARP (*Address Resolution Protocol*)
-* **Rôle** : associe une adresse **IP** (identifiant logique) à une adresse **MAC** (identifiant physique gravé sur la carte réseau / NIC, pouvant être *spoofée*) sur un réseau local[cite: 10, 23].
-* **Cache ARP** : table locale conservant les correspondances IP ↔ MAC déjà résolues[cite: 10].
-* **Échange** :
-  * **ARP Request** : message diffusé (*broadcast*, ex. vers `FF:FF:FF:FF:FF:FF`) pour demander quelle machine possède une IP donnée[cite: 10, 11].
-  * **ARP Reply** : réponse de l'équipement concerné indiquant son adresse MAC[cite: 10].
+* **Rôle** : associer une adresse **IP** (logique) à une adresse **MAC** (identifiant matériel sur la carte réseau / NIC, pouvant être *spoofée*) sur un réseau local.
+* **MAC spoofing** : usurpation d'adresse MAC (ex. remplacer celle d'un hôte par une autre sur un réseau filtré) — illustre pourquoi le filtrage basé uniquement sur la MAC est contournable.
+* **Cache ARP** : table locale conservant les correspondances IP ↔ MAC déjà résolues.
+* **Échange Request / Reply** :
+  * **ARP Request** : diffusion (*broadcast*, ex. vers `FF:FF:FF:FF:FF:FF`) pour demander quelle machine détient une IP donnée.
+  * **ARP Reply** : réponse de l'hôte concerné fournissant son adresse MAC.
 
 ### DHCP (*Dynamic Host Configuration Protocol*)
-* **Rôle** : attribution automatique (ou manuelle) d'une configuration IP aux équipements d'un réseau[cite: 14].
+* **Rôle** : attribuer automatiquement (ou manuellement) la configuration IP aux machines d'un réseau.
 * **Cycle DORA** :
-  * **DHCP Discover** : recherche d'un serveur DHCP disponible sur le réseau[cite: 14].
-  * **DHCP Offer** : proposition d'une adresse IP disponible par le serveur (ex. `192.168.1.10`)[cite: 14].
-  * **DHCP Request** : confirmation par le client qu'il souhaite utiliser l'IP proposée[cite: 14].
-  * **DHCP ACK** : validation finale par le serveur ; l'équipement peut utiliser l'adresse (ex. pour 24 heures)[cite: 14, 15].
+  1. **Discover** : recherche d'un serveur DHCP sur le réseau.
+  2. **Offer** : proposition d'une adresse IP disponible par le serveur.
+  3. **Request** : demande formelle du client pour utiliser l'adresse proposée.
+  4. **ACK** : validation finale par le serveur avec durée de bail (*lease*, ex. 24 heures).
 
 ---
 
-## 2. Introductory Networking
+## 4. Introductory Networking
 
-### Modèle OSI (7 couches — de la couche 7 à la couche 1)
-* **Couche 7 — Application** : fournit les options/interfaces réseau aux programmes et gère les protocoles applicatifs (ex. FTP)[cite: 21, 26].
-* **Couche 6 — Présentation** : traduit/met les données dans un format standardisé et gère chiffrement, compression ou transformations[cite: 21, 22].
-* **Couche 5 — Session** : établit, maintient et suit les sessions de communication entre hôtes (ex. distinguer plusieurs connexions/onglets)[cite: 22].
-* **Couche 4 — Transport** : choisit le protocole de transport et découpe les données :
-  * **TCP** : orienté connexion, fiable, avec contrôle/retransmission ; découpe en **segments** (adapté au chargement web ou transfert de fichiers)[cite: 22, 26].
-  * **UDP** : sans connexion, privilégie la vitesse ; découpe en *datagrams* (adapté au flux vidéo en direct)[cite: 22, 26].
-* **Couche 3 — Network** : gère l'**adressage logique** (ex. IPv4) et détermine la route vers la destination[cite: 22, 23].
-* **Couche 2 — Data Link** : gère l'**adressage physique** (adresse MAC), la mise en forme pour la transmission et le contrôle d'intégrité à la réception[cite: 23].
-* **Couche 1 — Physical** : gère le matériel et la conversion des bits en signaux (impulsions électriques, etc.) pour l'émission et la réception[cite: 23].
+### Modèle OSI (7 couches — de haut en bas)
+* **7 — Application** : interface réseau pour les applications et protocoles applicatifs (ex. FTP).
+* **6 — Présentation** : formatage standardisé, chiffrement, compression ou transformation des données.
+* **5 — Session** : établissement, maintien et suivi des sessions de communication entre machines.
+* **4 — Transport** : choix du protocole et découpage des données :
+  * **TCP** : orienté connexion, fiable, avec contrôle et retransmission ; découpe en **segments** (transfert de fichiers, web).
+  * **UDP** : sans connexion, privilégie la vitesse ; découpe en **datagrams** (streaming vidéo en direct).
+* **3 — Network** : **adressage logique** (ex. IPv4) et choix de la route vers la destination.
+* **2 — Data Link** : **adressage physique** (adresse MAC), mise en forme pour la transmission et contrôle d'intégrité à la réception.
+* **1 — Physical** : support matériel et conversion des bits en signaux (impulsions électriques, etc.).
 
-### Suite de la room (à compléter au fil des tâches)
-* **Encapsulation**
-* **Modèle TCP/IP**[cite: 20]
-* **Outils réseau** : `Ping`, `Traceroute`, `WHOIS`, `Dig`[cite: 20]
+### Encapsulation et dé-encapsulation
+* **Encapsulation** : à la descente dans les couches, chaque couche ajoute un en-tête (*header*) avec ses informations de contrôle ; la couche **Data Link** (couche 2) est la **seule** à ajouter aussi une fin de trame (*trailer*) pour vérifier l'intégrité des données.
+* **Dé-encapsulation** : processus inverse à la réception (de la couche 1 vers la couche 7), en retirant les informations ajoutées à chaque étape.
+
+| Couche OSI | Unité de données (*PDU*) |
+| :--- | :--- |
+| Couches 7, 6, 5 | *Data* |
+| Couche 4 (Transport) | *Segments* (TCP) / *Datagrams* (UDP) |
+| Couche 3 (Network) | *Packets* |
+| Couche 2 (Data Link) | *Frames* |
+| Couche 1 (Physical) | *Bits* |
+
+### Modèle TCP/IP et TCP Three-Way Handshake
+* **Modèle TCP/IP (4 couches — RFC1122)** : introduit avant le modèle OSI (1982, DoD américain) et utilisé en pratique :
+  * **Application** ↔ OSI *Application*, *Presentation*, *Session*
+  * **Transport** ↔ OSI *Transport*
+  * **Internet** ↔ OSI *Network*
+  * **Network Interface** ↔ OSI *Data Link*, *Physical*
+* **Three-Way Handshake (TCP)** : établissement d'une connexion fiable (*connection-based*) en 3 étapes :
+  1. **SYN** (*synchronise*) : le client initie la connexion.
+  2. **SYN/ACK** : le serveur répond en synchronisant et en accusant réception.
+  3. **ACK** (*acknowledgement*) : le client confirme l'établissement de la connexion.
+
+### Outils réseau et DNS
+
+| Outil / Notion | Rôle et points clés | Commandes / Exemples |
+| :--- | :--- | :--- |
+| **`ping`** | Teste la connectivité et la latence via **ICMP** (couche *Network* / *Internet*) ; révèle l'IP associée à un domaine. `-i` : intervalle ; `-4` : IPv4 ; `-v` : *verbose*. | `ping bbc.co.uk`<br>`ping -c 4 8.8.8.8` |
+| **`traceroute`** | Trace le chemin (*hops*) jusqu'à la cible. Par défaut **ICMP** (couche *Internet* TCP/IP) sous Windows (`tracert`) et **UDP** sous Unix/Linux. `-i` : interface ; `-T` : requêtes **TCP SYN**. | `traceroute tryhackme.com` |
+| **`whois`** | Interroge les informations d'enregistrement d'un domaine (*registrar*, dates, serveurs de noms, infos titulaire selon région) ; utile en reconnaissance / OSINT. | `whois facebook.com`<br>`whois microsoft.com` |
+| **DNS & `dig`** | Résolution nom de domaine → IP. Ordre local : fichier **`hosts`** puis cache DNS local. Hiérarchie : serveur **récursif** → serveurs **racine** (*root*) → serveurs **TLD** (`.com`, `.co.uk`) → serveurs **autoritaires** (*authoritative*). `dig` interroge un serveur DNS et affiche le **TTL** (en secondes, ex. `86400` s pour 24 h). | `dig google.com @1.1.1.1` |
