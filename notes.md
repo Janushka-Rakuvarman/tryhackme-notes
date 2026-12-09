@@ -1,31 +1,44 @@
-# Notes de Pratique - TryHackMe
+# Notes d'apprentissage — TryHackMe
+
+Ce fichier regroupe ce que je retiens et pratique au fil de mes labs sur TryHackMe.
 
 ---
 
-## 1. Linux Fundamentals (Part 1)
+## 1. Careers in Cyber
 
-### Concepts clés
-* **Système de fichiers :** Structure en arborescence démarrant de la racine `/`.
-* **Utilisateurs & Droits :** Différence entre l'utilisateur courant et l'administrateur (`root`).
-
-### Commandes utiles
-| Commande | Description |
-| :--- | :--- |
-| `pwd` | Afficher le répertoire courant |
-| `ls -la` | Lister tous les fichiers (y compris cachés) avec détails |
-| `cd <dossier>` | Changer de répertoire |
-| `cat <fichier>` | Afficher le contenu d'un fichier |
+**Ce que j'en retiens :**
+* La cybersécurité ne se limite pas au "hacking" : il y a des rôles très différents côté défense (analyste SOC, réponse à incident), côté attaque (pentester) et côté ingénierie/sécurité.
+* Les deux approches se complètent : comprendre comment une attaque fonctionne aide directement à mieux protéger et surveiller un système.
 
 ---
 
-## 2. Introductory Networking
+## 2. Linux Fundamentals (Part 1)
 
-### Concepts clés
-* **Adresse IP & MAC :** Identification des machines sur le réseau.
-* **Ports et Services :** Ex. Port 80/443 (HTTP/HTTPS), Port 22 (SSH).
+**Ce que j'ai pratiqué :**
+* Prise en main du terminal Ubuntu et déplacement dans l'arborescence de fichiers.
+* Lecture de fichiers texte et recherche rapide d'informations précises dans un fichier de logs (`access.log`).
 
-### Commandes utiles
-| Commande | Description |
-| :--- | :--- |
-| `ping <ip>` | Tester la connectivité vers une machine |
-| `nslookup <domaine>` | Interroger le serveur DNS pour obtenir une IP |
+**Commandes retenues :**
+
+| Commande | À quoi ça sert | Exemple testé |
+| :--- | :--- | :--- |
+| `ls` | Voir le contenu d'un ou plusieurs dossiers | `ls folder1 folder2 folder3 folder4` |
+| `cd` | Changer de dossier | `cd /home/tryhackme` |
+| `pwd` | Savoir dans quel dossier je me trouve | `pwd` |
+| `cat` | Afficher le contenu d'un fichier | `cat folder1/passwords.txt` |
+| `grep` | Chercher un mot précis dans un fichier | `grep "THM" access.log` |
+
+---
+
+## 3. Introductory Networking *(en cours)*
+
+**Notions à travailler :**
+* Fonctionnement des échanges réseau (modèle OSI, TCP/IP).
+* Adresses IP, MAC, résolution DNS et ports courants.
+
+**Commandes de base :**
+
+| Commande | À quoi ça sert | Exemple |
+| :--- | :--- | :--- |
+| `ping` | Vérifier si une machine répond sur le réseau | `ping <ip>` |
+| `nslookup` | Trouver l'adresse IP derrière un nom de domaine | `nslookup <domaine>` |
